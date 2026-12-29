@@ -20,13 +20,21 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+
+      - name: Extract project
+        run: unzip -o rainbowplugin-1.21.11.zip -d project
+
       - name: Build plugin
         run: |
-          chmod +x gradlew
-          ./gradlew build
+          cd project/RainbowPlugin
+          gradle build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: RainbowWeapons-1.21.11
-          path: build/libs/*.jar
+          path: project/RainbowPlugin/build/libs/*.jar
